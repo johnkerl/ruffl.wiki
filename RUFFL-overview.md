@@ -1,5 +1,3 @@
-(note -- this wiki is under construction)
-
 # What is RUFFL?
 RUFFL (pronounced _ruffle_) is a Ruby finite-field library for integers mod _p_, or polynomials with coefficients mod 2. Integers may have arbitrary size and polynomials may have arbitrary degree, as limited by machine resources.
 
