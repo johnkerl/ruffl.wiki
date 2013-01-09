@@ -1,5 +1,7 @@
 (note -- this wiki is under construction)
 
+{:toc}
+
 TOC temp:
 
 What is RUFFL?
