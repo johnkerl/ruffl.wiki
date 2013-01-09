@@ -2,18 +2,20 @@ Welcome to the ruffl wiki!
 
 temp content goes here
 
-*blah blah*
+star *blah blah*
 
--blah-
+dash -blah-
 
-_blah_
+this^super^ and this~sub~
 
-### blah
+underscore _blah_
 
-`blah`
+### pound signs blah
+
+`single backticks`
 
 and
 
 ```
-blah
+triple backticks
 ```
