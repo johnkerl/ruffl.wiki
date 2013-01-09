@@ -1,24 +1,9 @@
 (note -- this wiki is under construction)
 
-{:toc}
-
-TOC temp:
-
-What is RUFFL?
-Where is RUFFL?
-Why RUFFL?
-Examples
-Status
-Availability
-Summary of features
-Features in detail
-See also
-Contact information
-
-### What is RUFFL?
+# What is RUFFL?
 RUFFL (pronounced _ruffle_) is a Ruby finite-field library for integers mod _p_, or polynomials with coefficients mod 2. Integers may have arbitrary size and polynomials may have arbitrary degree, as limited by machine resources.
 
-### Where is RUFFL?
+# Where is RUFFL?
 The source directory is http://johnkerl.org/ruby/ruffl/. A tar file is located at http://johnkerl.org/ruffl.tgz.
 
 ### Why RUFFL?
