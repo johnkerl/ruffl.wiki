@@ -9,28 +9,28 @@ The source directory is http://johnkerl.org/ruby/ruffl/. A tar file is located a
 ### Why RUFFL?
 There are numerous other software packages for doing arithmetic over finite fields, e.g. Pari/GP, Shoup's NTL, Mathematica, etc. Pluses and minuses of RUFFL are as follows:
 
-My single most important reason for writing RUFFL was to learn by doing. I encourage you to do the same. Nonetheless, RUFFL is available on an as-is basis for anyone who would like to learn from it.
+* My single most important reason for writing RUFFL was to learn by doing. I encourage you to do the same. Nonetheless, RUFFL is available on an as-is basis for anyone who would like to learn from it.
 
-. RUFFL has I/O in a very compact format (examples are below).
+* RUFFL has I/O in a very compact format (examples are below).
 
-. Special cases are made for p=2. This increases computation speed, and also permits an even more compact, hexadecimal I/O format.
+* Special cases are made for _p_=2. This increases computation speed, and also permits an even more compact, hexadecimal I/O format.
 
-. RUFFL aims for reasonable performance, but clarity of implementation is just as important. You will not find cutting-edge algorithms implemented here. RUFFL grew out of my desire for a simple desk calculator (cf. the Unix bc command) which would support finite-field arithmetic. Its main purpose remains that of automating simple computations.
+* RUFFL aims for reasonable performance, but clarity of implementation is just as important. You will not find cutting-edge algorithms implemented here. RUFFL grew out of my desire for a simple desk calculator (cf. the Unix `bc` command) which would support finite-field arithmetic. Its main purpose remains that of automating simple computations.
 
-. Unlike Shoup's NTL, there is no global modulus: each intmod or polymod has its own modulus, leading to a more elegant user experience.
+* Unlike Shoup's NTL, there is no global modulus: each intmod or polymod has its own modulus, leading to a more elegant user experience.
 
-. Unlike computer-algebra tools such as Mathematica, Maple, or GAP, RUFFL is not monolithic, and does not have startup time measured in seconds. Thus, it permits shell scripting in which executables are repeatedly invoked.
+* Unlike computer-algebra tools such as Mathematica, Maple, or GAP, RUFFL is not monolithic, and does not have startup time measured in multiple seconds. Thus, it permits shell scripting in which executables are repeatedly invoked.
 
-. Since the source code is my own, I can make it run on any platform I port it to, and I do not need to pay license fees.
+* Since the source code is my own, I can make it run on any platform I port it to, and I do not need to pay license fees.
 
-. This was a nice opportunity for me to teach myself some Ruby: here I am porting part of SPFFL which I wrote several years ago (circa 2004) in C++ with templates.
+* This was a nice opportunity for me to teach myself some Ruby: here I am porting part of SPFFL which I wrote several years ago (circa 2004) in C++ with templates.
 
-RUFFL is scriptable since it is written in Ruby. There are also little bash scripts in the cmds subdirectory which provide a command-line interface to most routines. You can code in Ruby, or you can write shell scripts; in the latter case, looping, and file I/O are provided by the shell. (I make use of $(...) in bash, which nests much more nicely than backticks.) Some examples are shown below.
+RUFFL is scriptable since it is written in Ruby. There are also little bash scripts in the `cmds` subdirectory which provide a command-line interface to most routines. You can code in Ruby, or you can write shell scripts; in the latter case, looping, and file I/O are provided by the shell. (I make use of `$(...)` in bash, which nests much more nicely than backticks.) Some examples are shown below.
 
-### Examples
+# Examples
 Print a multiplication table for F7 using a Bash script:
-```
-        #!/bin/sh
+```bash
+        #!/bin/bash
         p=7
         elements="$(fplist -a $p)"
         for a in $elements; do
@@ -52,7 +52,7 @@ Output:
        0 6 5 4 3 2 1
 ```
 Ruby script file for the same:
-```
+```ruby
         #!/usr/bin/ruby -Wall
         require 'Int_mod.rb'
         elements = Int_mod.elements_for_modulus(7)
@@ -65,7 +65,7 @@ Ruby script file for the same:
         end
 ```
 Division table for the 16-element field mod x4 + x + 1:
-```
+```ruby
         #!/usr/bin/ruby -Wall
         require 'F2_poly_mod.rb'
         elements = F2_poly_mod.units_for_modulus(0x13)
@@ -97,7 +97,7 @@ Output:
          0 6 c a b d 7 1 5 3 a c 6 0 1 7
 ```
 Orders of units in the multiplicative group mod 13:
-```
+```bash
         bash$ fpord 13 $(fplist -u 13)
         1
         12
@@ -113,31 +113,32 @@ Orders of units in the multiplicative group mod 13:
         2
 ```
 Factorization of x64 - x:
-```
+```bash
 bash$ a=$( f- $(fexp 2 64) 2)
 
 bash$ ffactor $a
 10000000000000002 = 2 3 7 b d 43 49 57 5b 61 67 6d 73 75
 ```
 
-### Status
+# Status
 RUFFL is a work in progress, and will remain so for as long as I can think of algorithms to implement. There is very little documentation.
 
-### Availability
+# Availability
 RUFFL is released under the terms of the GNU General Public License (GPL). Please see the file LICENSE.txt for more details. Also please visit www.gnu.org.
 
 RUFFL has been run on Linux 2.6 and Ruby 1.8.7.
 
-### Summary of features
+# Summary of features
 Features include:
 
-Arithmetic for integers and polynomial rings, and residue class rings/fields.
-Generation of random elements.
-GCD, LCM, totient.
-Irreducibility testing, factorization (Berlekamp).
-Periods of polynomials (in port).
-Printing of tables.
-Features in detail
+* Arithmetic for integers and polynomial rings, and residue class rings/fields.
+* Generation of random elements.
+* GCD, LCM, totient.
+* Irreducibility testing, factorization (Berlekamp).
+* Periods of polynomials (in port).
+* Printing of tables.
+
+#Features in detail
 ```
 Integers   Integers mod m  F2[x]       F2[x]/<r(x)>
 --------   --------------  -----       ---------------
@@ -166,9 +167,8 @@ See also
 . Computation in finite fields: a document explaining finite-field arithmetic.
 . SPFFL: C++ implementation, with more data types.
 
-### Contact information
+# Contact information
 John Kerl 
-johnkerl.org 
+johnkerl.org
+github.com/johnkerl
 kerl.john.r@gmail.com
-
-Last updated: 2011-02-16
