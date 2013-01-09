@@ -162,8 +162,8 @@ zdivisors                  ftestirr
 ```
 
 See also
-. Computation in finite fields: a document explaining finite-field arithmetic.
-. SPFFL: C++ implementation, with more data types.
+* Computation in finite fields: a document explaining finite-field arithmetic.
+* SPFFL: C++ implementation, with more data types.
 
 # Contact information
 John Kerl 
