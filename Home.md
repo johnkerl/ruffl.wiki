@@ -166,7 +166,7 @@ See also
 * SPFFL: C++ implementation, with more data types.
 
 # Contact information
-John Kerl 
-johnkerl.org
-github.com/johnkerl
-kerl.john.r@gmail.com
+* John Kerl 
+* kerl.john.r@gmail.com
+* http://johnkerl.org
+* http://github.com/johnkerl
