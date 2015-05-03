@@ -110,7 +110,7 @@ Orders of units in the multiplicative group mod 13:
         12
         2
 ```
-Factorization of x64 - x:
+Factorization of x^64 - x:
 ```bash
 bash$ a=$( f- $(fexp 2 64) 2)
 
