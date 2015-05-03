@@ -62,7 +62,7 @@ Ruby script file for the same:
             printf "\n"
         end
 ```
-Division table for the 16-element field mod x4 + x + 1:
+Division table for the 16-element field mod x^4 + x + 1:
 ```ruby
         #!/usr/bin/ruby -Wall
         require 'F2_poly_mod.rb'
