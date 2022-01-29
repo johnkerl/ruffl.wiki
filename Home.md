@@ -27,6 +27,7 @@ RUFFL is scriptable since it is written in Ruby. There are also little bash scri
 
 # Examples
 Print a multiplication table for F7 using a Bash script:
+
 ```bash
 #!/bin/bash
 p=7
@@ -39,7 +40,9 @@ for a in $elements; do
         echo ""
 done
 ```
+
 Output:
+
 ```
 0 0 0 0 0 0 0
 0 1 2 3 4 5 6
@@ -49,7 +52,9 @@ Output:
 0 5 3 1 6 4 2
 0 6 5 4 3 2 1
 ```
+
 Ruby script file for the same:
+
 ```ruby
 #!/usr/bin/ruby -Wall
 require 'Int_mod.rb'
@@ -61,8 +66,10 @@ for a in elements
     end
     printf "\n"
 end
+```
 
-Division table for the 16-element field mod x^4 + x + 1:
+Division table for the 16-element field mod `x^4 + x + 1`:
+
 ```ruby
 #!/usr/bin/ruby -Wall
 require 'F2_poly_mod.rb'
@@ -75,7 +82,9 @@ for a in elements
     printf "\n"
 end
 ```
+
 Output:
+
 ```
 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
 0 1 2 3 4 5 6 7 8 9 3 2 1 0 7 6
@@ -96,6 +105,7 @@ Output:
 ```
 
 Orders of units in the multiplicative group mod 13:
+
 ```bash
 bash$ fpord 13 $(fplist -u 13)
 1
@@ -112,7 +122,8 @@ bash$ fpord 13 $(fplist -u 13)
 2
 ```
 
-Factorization of x^64 - x:
+Factorization of `x^64 - x` mod 2:
+
 ```bash
 bash$ a=$( f- $(fexp 2 64) 2)
 
@@ -121,14 +132,17 @@ bash$ ffactor $a
 ```
 
 # Status
+
 RUFFL is a work in progress, and will remain so for as long as I can think of algorithms to implement. There is very little documentation.
 
 # Availability
+
 RUFFL is released under the terms of the GNU General Public License (GPL). Please see the file LICENSE.txt for more details. Also please visit www.gnu.org.
 
 RUFFL has been run on Linux 2.6 and Ruby 1.8.7.
 
 # Summary of features
+
 Features include:
 
 * Arithmetic for integers and polynomial rings, and residue class rings/fields.
@@ -138,7 +152,8 @@ Features include:
 * Periods of polynomials (in port).
 * Printing of tables.
 
-#Features in detail
+# Features in detail
+
 ```
 Integers   Integers mod m  F2[x]       F2[x]/<r(x)>
 --------   --------------  -----       ---------------
@@ -163,7 +178,8 @@ zdivisors                  ftestirr
                            fdivisors
 ```
 
-See also
+# See also
+
 * [Computation in finite fields: a document explaining finite-field arithmetic](https://johnkerl.org/doc/ffcomp.pdf).
 * [SPFFL: C++ implementation, with more data types](https://github.com/johnkerl/spffl).
 
