@@ -28,88 +28,90 @@ RUFFL is scriptable since it is written in Ruby. There are also little bash scri
 # Examples
 Print a multiplication table for F7 using a Bash script:
 ```bash
-        #!/bin/bash
-        p=7
-        elements="$(fplist -a $p)"
-        for a in $elements; do
-                for b in $elements; do
-                        c=$(fp. $p $a $b)
-                        echo -n " $c"
-                done
-                echo ""
+#!/bin/bash
+p=7
+elements="$(fplist -a $p)"
+for a in $elements; do
+        for b in $elements; do
+                c=$(fp. $p $a $b)
+                echo -n " $c"
         done
+        echo ""
+done
 ```
 Output:
 ```
-       0 0 0 0 0 0 0
-       0 1 2 3 4 5 6
-       0 2 4 6 1 3 5
-       0 3 6 2 5 1 4
-       0 4 1 5 2 6 3
-       0 5 3 1 6 4 2
-       0 6 5 4 3 2 1
+0 0 0 0 0 0 0
+0 1 2 3 4 5 6
+0 2 4 6 1 3 5
+0 3 6 2 5 1 4
+0 4 1 5 2 6 3
+0 5 3 1 6 4 2
+0 6 5 4 3 2 1
 ```
 Ruby script file for the same:
 ```ruby
-        #!/usr/bin/ruby -Wall
-        require 'Int_mod.rb'
-        elements = Int_mod.elements_for_modulus(7)
-        for a in elements
-            for b in elements
-                c = a * b
-                printf " #{c}"
-            end
-            printf "\n"
-        end
-```
+#!/usr/bin/ruby -Wall
+require 'Int_mod.rb'
+elements = Int_mod.elements_for_modulus(7)
+for a in elements
+    for b in elements
+        c = a * b
+        printf " #{c}"
+    end
+    printf "\n"
+end
+
 Division table for the 16-element field mod x^4 + x + 1:
 ```ruby
-        #!/usr/bin/ruby -Wall
-        require 'F2_poly_mod.rb'
-        elements = F2_poly_mod.units_for_modulus(0x13)
-        for a in elements
-            for b in elements
-                c = a / b
-                printf " #{c}"
-            end
-            printf "\n"
-        end
+#!/usr/bin/ruby -Wall
+require 'F2_poly_mod.rb'
+elements = F2_poly_mod.units_for_modulus(0x13)
+for a in elements
+    for b in elements
+        c = a / b
+        printf " #{c}"
+    end
+    printf "\n"
+end
 ```
 Output:
 ```
-         0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-         0 1 2 3 4 5 6 7 8 9 3 2 1 0 7 6
-         0 2 4 6 8 a c e 3 1 6 4 2 0 e c
-         0 3 6 5 c f a 9 b 8 5 6 3 0 9 a
-         0 4 8 c 3 7 b f 6 2 c 8 4 0 f b
-         0 5 a f 7 2 d 8 e b f a 5 0 8 d
-         0 6 c a b d 7 1 5 3 a c 6 0 1 7
-         0 7 e 9 f 8 1 6 d a 9 e 7 0 6 1
-         0 8 3 b 6 e 5 d c 4 b 3 8 0 d 5
-         0 9 1 8 2 b 3 a 4 d 8 1 9 0 a 3
-         0 3 6 5 c f a 9 b 8 5 6 3 0 9 a
-         0 2 4 6 8 a c e 3 1 6 4 2 0 e c
-         0 1 2 3 4 5 6 7 8 9 3 2 1 0 7 6
-         0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
-         0 7 e 9 f 8 1 6 d a 9 e 7 0 6 1
-         0 6 c a b d 7 1 5 3 a c 6 0 1 7
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 1 2 3 4 5 6 7 8 9 3 2 1 0 7 6
+0 2 4 6 8 a c e 3 1 6 4 2 0 e c
+0 3 6 5 c f a 9 b 8 5 6 3 0 9 a
+0 4 8 c 3 7 b f 6 2 c 8 4 0 f b
+0 5 a f 7 2 d 8 e b f a 5 0 8 d
+0 6 c a b d 7 1 5 3 a c 6 0 1 7
+0 7 e 9 f 8 1 6 d a 9 e 7 0 6 1
+0 8 3 b 6 e 5 d c 4 b 3 8 0 d 5
+0 9 1 8 2 b 3 a 4 d 8 1 9 0 a 3
+0 3 6 5 c f a 9 b 8 5 6 3 0 9 a
+0 2 4 6 8 a c e 3 1 6 4 2 0 e c
+0 1 2 3 4 5 6 7 8 9 3 2 1 0 7 6
+0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+0 7 e 9 f 8 1 6 d a 9 e 7 0 6 1
+0 6 c a b d 7 1 5 3 a c 6 0 1 7
 ```
+
 Orders of units in the multiplicative group mod 13:
 ```bash
-        bash$ fpord 13 $(fplist -u 13)
-        1
-        12
-        3
-        6
-        4
-        12
-        12
-        4
-        3
-        6
-        12
-        2
+bash$ fpord 13 $(fplist -u 13)
+1
+12
+3
+6
+4
+12
+12
+4
+3
+6
+12
+2
 ```
+
 Factorization of x^64 - x:
 ```bash
 bash$ a=$( f- $(fexp 2 64) 2)
@@ -162,10 +164,11 @@ zdivisors                  ftestirr
 ```
 
 See also
-* Computation in finite fields: a document explaining finite-field arithmetic.
-* SPFFL: C++ implementation, with more data types.
+* [Computation in finite fields: a document explaining finite-field arithmetic](https://johnkerl.org/doc/ffcomp.pdf).
+* [SPFFL: C++ implementation, with more data types](https://github.com/johnkerl/spffl).
 
 # Contact information
+
 * John Kerl 
 * kerl.john.r@gmail.com
 * http://johnkerl.org
