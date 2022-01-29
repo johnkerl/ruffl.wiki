@@ -129,6 +129,20 @@ bash$ ffactor $a
 10000000000000002 = 2 3 7 b d 43 49 57 5b 61 67 6d 73 75
 ```
 
+Find a random irreducible mod 2, and a generator:
+
+```
+irb(main):001:0> require 'F2_poly_factor.rb'
+=> true
+irb(main):002:0> require 'Order.rb'
+=> true
+
+irb(main):003:0> irr = F2_poly_factor.random_irr(64)
+=> 16d3d0ec441738ff3
+irb(main):004:0> g = Order.F2_poly_mod_generator(irr)
+=> 3
+```
+
 # Status
 
 RUFFL is a work in progress, and will remain so for as long as I can think of algorithms to implement. There is very little documentation.
